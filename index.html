@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="在校学生 · AI Agent 开发者个人主页，展示开源项目、技术栈、工程笔记与联系方式。" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AI Agent 开发者个人主页</title>
+
+  <!-- 现代无衬线与等宽字体（加载失败时优雅降级到系统字体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- 首屏防主题闪烁脚本 -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- 顶部极简导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-name" aria-label="返回顶部">lin.agent</a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#projects">项目</a>
+        <a href="#skills">技术栈</a>
+        <a href="#writing">笔记</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="切换浅色或深色主题"
+          title="切换主题"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 首屏区 -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-main reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status"></span>
+          </div>
+
+          <h1 class="hero-title" id="hero-headline"></h1>
+
+          <p class="hero-identity" id="hero-identity"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              查看精选项目
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#" class="btn btn-secondary" id="hero-github-btn" target="_blank" rel="noopener noreferrer">
+              GitHub 主页
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="copy-email-btn">
+              复制邮箱
+            </button>
+          </div>
+        </div>
+
+        <!-- 右侧极简状态卡片 -->
+        <aside class="now-card reveal" aria-label="当前专注方向">
+          <div class="now-card-header">
+            <span class="mono-label" id="now-card-title">NOW / 当前专注</span>
+            <span class="mono-meta" id="hero-location"></span>
+          </div>
+          <dl class="now-list" id="now-list"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 精选项目区 -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">SELECTED WORK</p>
+            <h2 class="section-title">精选项目</h2>
+          </div>
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="项目分类筛选"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 技术栈与关注领域 -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">CAPABILITIES</p>
+            <h2 class="section-title">技术栈与方向</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 思考与笔记 -->
+    <section id="writing" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">NOTES & WRITING</p>
+            <h2 class="section-title">思考与工程笔记</h2>
+          </div>
+        </div>
+
+        <div class="writing-list" id="writing-list"></div>
+      </div>
+    </section>
+
+    <!-- 关于我与经历 -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">ABOUT</p>
+            <h2 class="section-title">关于我</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story reveal" id="about-paragraphs"></div>
+          <ol class="timeline reveal" id="about-timeline"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系区 -->
+    <section id="contact" class="section section-contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="section-eyebrow">GET IN TOUCH</p>
+            <h2 class="contact-title">一起交流 AI Agent，或聊聊合作机会</h2>
+            <p class="contact-desc">
+              欢迎开源共建、技术探讨与 AI Agent 研发实习机会。最快的联系途径是直接发邮件或在 GitHub 上给我留言。
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="#" class="btn btn-primary" id="contact-email-link">发送邮件</a>
+            <button type="button" class="btn btn-secondary" id="contact-copy-email">复制邮箱地址</button>
+          </div>
+
+          <div class="social-grid" id="social-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy"></p>
+      <p class="footer-note">Minimalist · Built for GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
