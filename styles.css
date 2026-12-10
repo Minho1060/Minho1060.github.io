@@ -429,6 +429,34 @@ button {
   gap: 20px;
 }
 
+.empty-slot {
+  grid-column: 1 / -1;
+  padding: 36px 26px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty-slot-inline {
+  border: none;
+  border-radius: 0;
+}
+
+.empty-slot-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.empty-slot-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
 .project-card {
   display: flex;
   flex-direction: column;

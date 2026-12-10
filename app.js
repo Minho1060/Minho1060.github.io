@@ -106,8 +106,10 @@
 
   function renderProjectFilters() {
     const filterBar = $("#project-filters");
-    const categories = ["全部", ...new Set(config.projects.map((p) => p.category))];
     filterBar.innerHTML = "";
+    if (!config.projects.length) return;
+
+    const categories = ["全部", ...new Set(config.projects.map((p) => p.category))];
 
     categories.forEach((category) => {
       const btn = el("button", `filter-btn${category === activeCategory ? " active" : ""}`, category);
@@ -128,6 +130,14 @@
   function renderProjects() {
     const grid = $("#projects-grid");
     grid.innerHTML = "";
+
+    if (!config.projects.length) {
+      const empty = el("div", "empty-slot");
+      empty.appendChild(el("p", "empty-slot-label", "PROJECTS · TO BE ADDED"));
+      empty.appendChild(el("p", "empty-slot-desc", "项目框架已就绪，后续在 config.js 中添加项目即可自动展示。"));
+      grid.appendChild(empty);
+      return;
+    }
 
     const filtered =
       activeCategory === "全部"
@@ -236,6 +246,14 @@
   function renderWritings() {
     const list = $("#writing-list");
     list.innerHTML = "";
+
+    if (!config.writings.length) {
+      const empty = el("div", "empty-slot empty-slot-inline");
+      empty.appendChild(el("p", "empty-slot-label", "NOTES · TO BE ADDED"));
+      empty.appendChild(el("p", "empty-slot-desc", "笔记与文章区已留空，后续在 config.js 中填入即可自动展示。"));
+      list.appendChild(empty);
+      return;
+    }
 
     config.writings.forEach((post) => {
       const hasUrl = Boolean(post.url);
